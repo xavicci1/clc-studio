@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Debby&#x27;s Bakery · Christmas pre-orders (concept demo)</title>
+<style>:root{--c:#8a3b5c}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#faf7f2;color:#222}
+.demo{background:#fff3cd;border-bottom:1px solid #e0c97a;font-size:.88rem;padding:10px 16px;text-align:center}
+header{background:var(--c);color:#fff;padding:34px 20px;text-align:center}header h1{margin:0 0 6px;font-size:1.9rem}header p{margin:0;opacity:.92}
+.w{max-width:860px;margin:0 auto;padding:18px}.it{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e8e1d6;border-radius:12px;padding:14px;margin:10px 0}
+.it small{color:#666}.q{display:flex;align-items:center;gap:8px}.q button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:1.1rem;cursor:pointer}
+.sum{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--c);padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+select,input{padding:9px;border-radius:8px;border:1px solid #ccc;font-size:1rem}.pay{background:var(--c);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:1rem;cursor:pointer}
+.m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:20px}.m div{background:#fff;border-radius:14px;max-width:440px;padding:22px;line-height:1.5}
+.note{font-size:.82rem;color:#666}</style></head><body>
+<div class="demo"><b>Concept demo</b> built by CLC Group for Debby&#x27;s Bakery to show what an online pre-order page could look like. Not affiliated with or published by Debby&#x27;s Bakery. It does not take real orders or payments. Items and prices from Debby&#x27;s public menu (debbysbakery.com/menu), Nov 28, 2026.</div>
+<header><h1>Debby&#x27;s Bakery: Christmas pre-orders</h1><p>Pick your cake, choose a pickup day, pay online. No back-and-forth by phone.</p></header>
+<div class="w"><p class="note">Columbus, Ohio · Cupcakes: minimum 2 dozen.</p><div id="list"></div></div>
+<div class="sum"><div><b>Total: $<span id="tot">0.00</span></b></div>
+<label>Pickup <select id="d"></select></label><input id="nm" placeholder="Your name"><button class="pay" onclick="go()">Pay &amp; reserve</button></div>
+<div class="m" id="m"><div><h3>This is where checkout opens</h3><p>In the live version, this button opens a secure card checkout (Stripe: cards, Apple Pay, Google Pay). The money goes straight to Debby&#x27;s Bakery's own account, and the order lands in your inbox with the pickup day already set.</p><p class="note">Demo only: nothing was charged, nothing was sent.</p><button class="pay" onclick="document.getElementById('m').style.display='none'">Close</button></div></div>
+<script>const I=[["Bento Cake & Cupcake Box", "5-inch bento cake with 5 cupcakes. Great as a gift.", 70], ["Bento Cake", "5-inch cake with your inscription.", 50], ["Favourite Cake: Black Forest", "12 slices.", 80], ["Favourite Cake: White Forest", "12 slices.", 80], ["Favourite Cake: Blueberry with mascarpone cream", "12 slices.", 80], ["Cupcakes, vanilla or chocolate (dozen)", "Minimum 2 dozen.", 40], ["Chocolate Fudge Sheet Cake (quarter sheet)", "For the family table or the office.", 150], ["Signature Celebration Cake, 6-inch double layer", "Your colours and message.", 90]],D=["Mon Dec 21", "Tue Dec 22", "Wed Dec 23", "Thu Dec 24 (until noon)"],q=I.map(()=>0);const L=document.getElementById('list');
+I.forEach((x,i)=>{L.insertAdjacentHTML('beforeend',`<div class="it"><div><b>${x[0]}</b><br><small>${x[1]}</small><br>$${x[2].toFixed(2)}</div><div class="q"><button onclick="c(${i},-1)">−</button><span id="q${i}">0</span><button onclick="c(${i},1)">+</button></div></div>`)});
+D.forEach(d=>document.getElementById('d').insertAdjacentHTML('beforeend',`<option>${d}</option>`));
+function c(i,n){q[i]=Math.max(0,q[i]+n);document.getElementById('q'+i).textContent=q[i];document.getElementById('tot').textContent=I.reduce((s,x,j)=>s+x[2]*q[j],0).toFixed(2)}
+function go(){document.getElementById('m').style.display='flex'}</script></body></html>
